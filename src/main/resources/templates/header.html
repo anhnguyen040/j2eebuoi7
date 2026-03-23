@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-lg" style="background-color: #e3f2fd;">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="/home">COURSE REG</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="/home">Home</a></li>
+                <li class="nav-item" th:if="${#authorization.expression('hasRole(''STUDENT'')')}">
+                    <a class="nav-link" href="/my-courses">My Courses</a>
+                </li>
+                <li class="nav-item" th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+                    <a class="nav-link text-danger" href="/admin/courses">Admin Panel</a>
+                </li>
+            </ul>
+            <form class="d-flex" th:action="@{/home}" method="get">
+                <input class="form-control me-2 rounded-pill shadow-sm" type="search" name="keyword" placeholder="Search course name...">
+                <button class="btn btn-primary rounded-pill" type="submit">Search</button>
+            </form>
+            <div class="ms-3">
+                <span th:if="${#authorization.expression('isAuthenticated()')}" class="me-2 text-muted">
+                    Hi, <span th:text="${#authentication.name}"></span>
+                </span>
+                <a th:if="${#authorization.expression('isAnonymous()')}" href="/login" class="btn btn-outline-primary btn-sm">Login</a>
+                <a th:if="${#authorization.expression('isAuthenticated()')}" href="/logout" class="btn btn-outline-danger btn-sm">Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>
